@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Open Me 🎁</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffe6ec;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+
+    .gift {
+      font-size: 80px;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h2 {
+      color: #e6005c;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d79;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+    }
+
+    .result {
+      font-size: 40px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Gift Screen -->
+    <div id="giftScreen">
+      <div class="gift" onclick="openGift()">🎁</div>
+      <p>Open me</p>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="questionScreen" class="hidden">
+      <h2>Will you be my Valentine? 💘</h2>
+      <button class="yes" onclick="yesAnswer()">Yes</button>
+      <button class="no" onclick="noAnswer()">No</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="hidden">
+      <div id="resultText" class="result"></div>
+      <p id="resultMessage"></p>
+    </div>
+
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById("giftScreen").classList.add("hidden");
+      document.getElementById("questionScreen").classList.remove("hidden");
+    }
+
+    function yesAnswer() {
+      document.getElementById("questionScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("resultText").innerHTML = "🌹";
+      document.getElementById("resultMessage").innerText =
+        "Yay! Happy Valentine’s Day ❤️";
+    }
+
+    function noAnswer() {
+      document.getElementById("questionScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("resultText").innerHTML = "❌";
+      document.getElementById("resultMessage").innerText =
+        "Wrong answer. Please expect to be blocked.";
+    }
+  </script>
+
+</body>
+</html>
